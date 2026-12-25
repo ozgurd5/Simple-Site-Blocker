@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blocklist - Simple Site Blocker</title>
+    <link rel="icon" href="../assets/icon32.png" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="options.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar__inner">
+        <span class="brand"><img src="../assets/icon.svg" alt="" />Simple Site Blocker</span>
+        <span class="state" id="state"></span>
+        <button class="tool" id="features-button" type="button" aria-expanded="false" aria-controls="features" title="Features (F1)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M8 7V12M8 4V5.2" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout" id="layout">
+      <section class="editor">
+        <h1 class="heading" id="title">Blocklist</h1>
+        <p class="muted" id="subtitle">One site per line. Changes count as soon as you save.</p>
+
+        <textarea
+          id="blocklist"
+          class="editor__input"
+          aria-labelledby="title"
+          aria-describedby="subtitle"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          autocorrect="off"
+          wrap="off"
+          placeholder="instagram.com&#10;x.com&#10;news.ycombinator.com&#10;&#10;reddit.com/r/all"
+        ></textarea>
+
+        <div class="editor__foot">
+          <button class="button" id="save" type="button" title="Save (Ctrl+S)" disabled>Save</button>
+          <span class="status" id="status" role="status"></span>
+        </div>
+      </section>
+
+      <aside id="notes-panel" hidden>
+        <h2 class="heading">Notes on your list</h2>
+        <ul class="notes" id="notes"></ul>
+      </aside>
+    </main>
+
+    <dialog class="box" id="features" aria-labelledby="features-title">
+      <header class="box__head">
+        <h2 class="box__title" id="features-title">Features</h2>
+        <button class="tool" type="button" id="features-close" title="Close (Esc)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3L13 13M13 3L3 13" /></svg>
+        </button>
+      </header>
+      <div class="box__body" tabindex="0" role="region" aria-labelledby="features-title">
+        <h3 class="heading">How a line is read</h3>
+        <dl class="features">
+          <dt>example.com</dt>
+          <dd>The whole site: every subdomain (<span class="address">www.</span>, <span class="address">m.</span>) and every page on it.</dd>
+          <dt>example.com/a/b</dt>
+          <dd>Only <span class="address">/a/b</span> and everything under it. The rest of the site stays open.</dd>
+          <dt># a note</dt>
+          <dd>A comment. It is ignored, and so are empty lines. It can also follow an address.</dd>
+          <dt>https://, www.</dt>
+          <dd>They make no difference, so an address can be pasted as it is.</dd>
+          <dt>?</dt>
+          <dd>What follows it in an address is ignored.</dd>
+          <dt>Notes on your list</dt>
+          <dd>They stand beside the list when a line cannot be read, adds nothing or is read differently than written.</dd>
+        </dl>
+        <h3 class="heading">The popup in the toolbar</h3>
+        <dl class="features">
+          <dt>The switch</dt>
+          <dd>Turns all blocking off and on again.</dd>
+          <dt>Block this site</dt>
+          <dd>Puts the site of the current tab on the list, or takes it off again. Until the browser is closed, it can be put back as it was written.</dd>
+          <dt>The number on the icon</dt>
+          <dd>How many rules are active. It reads off while blocking is off, and ! when the browser did not take the rules.</dd>
+        </dl>
+        <h3 class="heading">The Blocked page</h3>
+        <dl class="features">
+          <dt>Blocked</dt>
+          <dd>Opens in place of a blocked page and names the entry on your list that did it. It has no button to unblock, on purpose: the popup has one. When the entry blocks no more, the page says so.</dd>
+        </dl>
+        <h3 class="heading">Keys</h3>
+        <dl class="features">
+          <dt>Ctrl+S</dt>
+          <dd>Saves the list. It counts at once. Save can only be pressed while there is something to save.</dd>
+          <dt>F1</dt>
+          <dd>Opens and closes this list. Esc closes it too.</dd>
+        </dl>
+      </div>
+    </dialog>
+  </body>
+</html>

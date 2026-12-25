@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Simple Site Blocker</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header class="bar">
+      <span class="brand"><img src="../assets/icon.svg" alt="" />Simple Site Blocker</span>
+
+      <label class="switch" id="switch" title="Turn blocking on or off" hidden>
+        <input class="switch__input" type="checkbox" role="switch" id="enabled" />
+        <span class="switch__track" aria-hidden="true"></span>
+        <span class="visually-hidden">Blocking</span>
+      </label>
+    </header>
+
+    <p class="banner" id="banner" hidden>Blocking is off. Nothing on your list is blocked.</p>
+
+    <main class="body">
+      <p class="muted" id="label"></p>
+      <p class="subject" id="subject"></p>
+      <p class="muted" id="hint" hidden></p>
+      <button class="button" id="site-action" type="button" hidden></button>
+      <p class="problem" id="problem" role="alert" hidden></p>
+    </main>
+
+    <footer class="footer">
+      <span id="count"></span>
+      <button class="linkbutton" id="open-options" type="button">Edit blocklist</button>
+    </footer>
+  </body>
+</html>

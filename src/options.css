@@ -1,0 +1,249 @@
+/**
+ * Simple Site Blocker — options page.
+ *
+ * The list itself is a plain textarea rather than a row-by-row editor: it is the fastest
+ * thing to paste into, reorder, comment and bulk-edit, and it keeps the stored format and
+ * the edited format identical.
+ */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1080px;
+  min-height: 39px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.state {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.state--paused {
+  color: var(--notice);
+}
+
+/* The i, and what closes the box ------------------------------------------- */
+
+#features-button {
+  margin-right: -8px;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tool svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+}
+
+.tool:hover {
+  background: var(--hot);
+}
+
+.tool:active,
+.tool[aria-expanded="true"] {
+  background: var(--on);
+}
+
+.tool[aria-expanded="true"] {
+  color: var(--accent);
+}
+
+.tool:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Layout ------------------------------------------------------------------ */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+@media (min-width: 861px) {
+  .layout--notes {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+/* Editor ------------------------------------------------------------------ */
+
+.editor__input {
+  display: block;
+  width: 100%;
+  min-height: 62vh;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--frame);
+  border-radius: 0;
+  background: var(--field);
+  color: var(--text);
+  line-height: 1.7;
+  tab-size: 2;
+  resize: vertical;
+}
+
+.editor__input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.editor__input::placeholder {
+  color: var(--muted);
+}
+
+.editor__foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.editor__foot .button {
+  min-width: 120px;
+}
+
+.status--saved {
+  color: var(--success);
+}
+
+.status--dirty {
+  color: var(--notice);
+}
+
+.status--error {
+  color: var(--danger);
+}
+
+/* Notes ------------------------------------------------------------------- */
+
+.notes {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.note__line {
+  display: block;
+  font-weight: 700;
+}
+
+.note--error .note__line {
+  color: var(--danger);
+}
+
+.note--notice .note__line {
+  color: var(--notice);
+}
+
+/* The box with the features ------------------------------------------------ */
+
+/* In the middle of what is below the bar, so that the button there can always be reached. */
+.box {
+  position: fixed;
+  inset: 48px 8px 8px;
+  z-index: 2;
+  flex-direction: column;
+  /* Percentages leave out the scroll bar of the page, which `vw` and `vh` count in. */
+  width: auto;
+  height: fit-content;
+  max-width: 720px;
+  max-height: min(620px, 100% - 56px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--frame);
+  background: var(--back);
+  color: var(--text);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 30%);
+}
+
+.box[open] {
+  display: flex;
+}
+
+.box__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bar);
+}
+
+.box__title {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.box__body {
+  overflow: auto;
+  padding: 14px 22px 22px;
+}
+
+/* It has the focus so that the keys scroll it. There is nothing in it to choose. */
+.box__body:focus-visible {
+  outline: none;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  gap: 7px 20px;
+  margin: 4px 0 18px;
+}
+
+.features:last-child {
+  margin-bottom: 0;
+}
+
+.features dt {
+  overflow-wrap: anywhere;
+}
+
+.features dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .features dd {
+    margin-bottom: 8px;
+  }
+}

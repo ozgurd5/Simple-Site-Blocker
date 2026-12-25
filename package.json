@@ -1,0 +1,14 @@
+{
+  "name": "simple-site-blocker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension for Brave and other Chromium browsers that blocks the sites on a plain-text list.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

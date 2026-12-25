@@ -1,0 +1,170 @@
+/**
+ * Simple Site Blocker — colours, font and controls shared by the popup, the options page and
+ * the Blocked page.
+ *
+ * The colours are those of the other Simple programs: `src/theme.h` of Simple Markdown
+ * Editor, light and dark. Everything is defined once on `:root` for the light theme and redefined under
+ * `prefers-color-scheme: dark`, so the three surfaces follow the browser's theme together and
+ * no page has to know which theme is active. The red of the icon is this program's own.
+ */
+
+@font-face {
+  font-family: "JetBrains Mono NL";
+  src: url("../fonts/JetBrainsMonoNL-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono NL";
+  font-weight: 700;
+  src: url("../fonts/JetBrainsMonoNL-Bold.ttf") format("truetype");
+}
+
+:root {
+  color-scheme: light dark;
+
+  --back: #ffffff;
+  --bar: #f3f4f6;
+  --hot: #e2e5e9;
+  --on: #d0d6dd;
+  --field: #ffffff;
+  --line: #d1d9e0;
+  --frame: #868e96;
+
+  --text: #1f2328;
+  --muted: #656d76;
+  --off: #acb2ba;
+  --heading: #005ab4;
+  --accent: #0969da;
+
+  --danger: #cf222e;
+  --notice: #8a5c00;
+  --success: #1a7f37;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --back: #1e1f22;
+    --bar: #2b2d31;
+    --hot: #393c41;
+    --on: #4b4f56;
+    --field: #242529;
+    --line: #3d444d;
+    --frame: #757c86;
+
+    --text: #dadde2;
+    --muted: #9198a1;
+    --off: #5c6169;
+    --heading: #6eb4ff;
+    --accent: #58a6ff;
+
+    --danger: #ff7b72;
+    --notice: #ffa657;
+    --success: #7ee787;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Without this a `display` of our own would win over the attribute. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--text);
+  font: 13px/1.6 "JetBrains Mono NL", "Segoe UI", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The bar ------------------------------------------------------------------ */
+
+.bar {
+  min-height: 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bar);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.brand img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Text -------------------------------------------------------------------- */
+
+.heading {
+  color: var(--heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.address {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* Buttons ----------------------------------------------------------------- */
+
+.button {
+  min-height: 28px;
+  padding: 3px 16px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--bar);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--hot);
+}
+
+.button:active:not(:disabled) {
+  background: var(--on);
+}
+
+.button:disabled {
+  color: var(--off);
+  cursor: default;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

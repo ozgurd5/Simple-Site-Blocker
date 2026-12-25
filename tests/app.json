@@ -1,0 +1,9 @@
+{
+  "name": "Simple Site Blocker",
+  "kind": "extension",
+  "themes": ["dark", "light"],
+  "page": "src/options.html",
+  "pages": ["src/options.html", "src/popup.html", "src/blocked.html?entry=x.test"],
+  "field": "textarea",
+  "saves": "blocklistText"
+}

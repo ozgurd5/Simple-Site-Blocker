@@ -1,0 +1,19 @@
+# Operating system
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Packaging output — the extension is loaded unpacked from source
+*.zip
+*.crx
+*.pem
+
+# Node is only used to run the tests; there are no dependencies to install
+node_modules/
+npm-debug.log*
